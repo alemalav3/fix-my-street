@@ -128,8 +128,6 @@ erDiagram
 
 ## 9. Reto técnico distintivo
 
-## 9. Reto técnico distintivo
-
 - **Reto asignado:** Geolocalización + foto + cola de moderación (Proyecto n.º 31 · FixMyStreet).
 - **Problema que resuelve:** Los reportes ciudadanos suelen carecer de ubicación exacta y evidencia verificable, y ante picos de reportes simultáneos los operadores necesitan un flujo ordenado para validar incidencias antes de publicarlas o asignarlas.
 - **Cómo se resolverá:**
@@ -141,6 +139,6 @@ erDiagram
 
 -Volumen de datos (10.000 registros): Garantizar que las consultas de listado, filtrado y búsqueda respondan con fluidez y sin degradar la UI.
 
-Coherencia de estados y migraciones: Mantener sincronizadas las restricciones CHECK y claves foráneas en db/migrations/ para que npm run db:reset y npm run seed sean repetibles sin fallos.
+-Coherencia de estados y migraciones: Mantener sincronizadas las restricciones CHECK y claves foráneas en db/migrations/ para que npm run db:reset y npm run seed sean repetibles sin fallos.
 
-Definición exacta del reto y alcance por sprint: Confirmar en docs/reto.md el reto exacto del catálogo para alinear su implementación con las entregas de los sprints siguientes.
+-Definición exacta del reto y alcance por sprint: Confirmar en docs/reto.md el reto exacto del catálogo para alinear su implementación con las entregas de los sprints siguientes.
