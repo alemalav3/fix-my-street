@@ -1,19 +1,62 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix-My-Street · Inicio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="./index.html">Fix-My-Street</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="./index.html" aria-current="page">Inicio</a>
+        <a href="./listado.html">Listado</a>
+        <a href="./detalle.html?id=101">Detalle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="card">
+      <h1>Reporta un problema en tu calle</h1>
+      <p>Usa tu ubicación actual o escribe la dirección y adjunta una foto como evidencia.</p>
+
+      <form id="form-rapido">
+        <div class="form-group">
+          <label for="ubicacion">Ubicación o coordenadas</label>
+          <input id="ubicacion" type="text" placeholder="Ej. Av. Bolívar o usa el botón GPS" required />
+        </div>
+
+        <div class="actions-row form-group">
+          <button id="btn-geolocate" class="btn btn-secondary" type="button">
+            Usar mi ubicación actual
+          </button>
+          <span id="estado-geo" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="foto">Fotografía de la incidencia</label>
+          <input id="foto" type="file" accept="image/*" capture="environment" />
+          <img id="preview-foto" class="preview-img" alt="Vista previa de la incidencia" width="360" height="225" />
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" type="submit">Continuar al listado</button>
+          <a class="btn btn-secondary" href="./listado.html">Ver reportes recientes</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Fix-My-Street · Plataforma de reportes urbanos</div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+
 </html>

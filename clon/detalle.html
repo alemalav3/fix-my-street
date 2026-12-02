@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fix-My-Street · Detalle de incidencia</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-bar">
+            <a class="brand" href="./index.html">Fix-My-Street </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="./index.html">Inicio</a>
+                <a href="./listado.html">Listado</a>
+                <a href="./detalle.html?id=101" aria-current="page">Detalle</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="container">
+        <p><a class="btn btn-secondary" href="./listado.html">← Volver al listado</a></p>
+        <section id="detalle-reporte" class="detail-layout" aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">Fix-My-Street · Plataforma ciudadana de reportes urbanos</div>
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>

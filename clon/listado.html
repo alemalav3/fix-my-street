@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fix-My-Street · Listado de incidencias</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-bar">
+            <a class="brand" href="./index.html">Fix-My-Street</a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="./index.html">Inicio</a>
+                <a href="./listado.html" aria-current="page">Listado</a>
+                <a href="./detalle.html?id=101">Detalle</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="container">
+        <section class="card">
+            <h1>Incidencias reportadas</h1>
+            <div class="filters-bar">
+                <div class="form-group">
+                    <label for="filtro-busqueda">Buscar por zona o título</label>
+                    <input id="filtro-busqueda" type="text" placeholder="Ej. bache, luminaria, Chacao..." />
+                </div>
+                <div class="form-group">
+                    <label for="filtro-estado">Filtrar por estado</label>
+                    <select id="filtro-estado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_progreso">En progreso</option>
+                        <option value="resuelto">Resuelto</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section id="lista-reportes" class="reports-grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">Fix-My-Street · Plataforma de reportes urbanos</div>
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
