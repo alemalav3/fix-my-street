@@ -62,4 +62,4 @@
 
 1. **Estilos y semántica moderna sin hacks de tablas/IE:** Reemplazar `display: table` / `table-cell` en estadísticas y reglas antiguas por CSS Grid/Flexbox y etiquetas semánticas claras.
 2. **Contraste y accesibilidad en botones y alertas:** Verificar contraste en botones amarillos (`#FFD000`), etiquetas visibles en todos los campos y foco de teclado claro.
-3. **Estructura modular y carga limpia:** Evitar scripts intrusivos de terceros o manipulación opaca de cookies en el `<head>` y mantener el código organizado.
+3. **Estructura modular y carga limpia:**  Evitar scripts intrusivos de terceros o manipulación opaca de cookies en el `<head>` y mantener el código organizado.
