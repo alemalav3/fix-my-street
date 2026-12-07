@@ -76,9 +76,10 @@ erDiagram
   USERS ||--o{ REPORTS : reporta
   CATEGORIES ||--o{ REPORTS : clasifica
   ZONES ||--o{ REPORTS : ubica
-  REPORTS ||--o{ REPORT_TAGS : tiene
-  TAGS ||--o{ REPORT_TAGS : agrupa
+  REPORTS ||--o{ REPORT_TAGS : agrupa
+  TAGS ||--o{ REPORT_TAGS : etiqueta
   REPORTS ||--o{ STATUS_HISTORY : registra
+  USERS ||--o{ STATUS_HISTORY : actualiza
 
   USERS {
     int id PK
@@ -102,7 +103,11 @@ erDiagram
     text title
     text description
     text status
+    text moderation_status
     text reference_location
+    double precision latitude
+    double precision longitude
+    text photo_url
     int author_id FK
     int category_id FK
     int zone_id FK

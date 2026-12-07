@@ -11,21 +11,15 @@ Este proyecto usa **screaming architecture** (arquitectura que grita): al abrir 
 ## Estructura
 
 ```
-src/
-├── tasks/                  ← FUNCIONALIDAD de ejemplo: reemplázala por las tuyas
-│   ├── task.model.ts       tipos + validación Zod (los usan la API y el frontend)
-│   ├── task.repository.ts  SQL escrito a mano y parametrizado
-│   ├── task.routes.ts      endpoints HTTP de la funcionalidad
-│   ├── task.api.ts         llamadas del frontend a esos endpoints
-│   └── task.view.ts        pantalla (DOM)
-├── shared/                 ← lo técnico y reutilizable, sin reglas de ningún negocio
-│   ├── config.ts  db.ts  logger.ts  http-client.ts  operation-log.ts
-│   ├── structures/         tus estructuras de datos (E3): pila, lista, cola, tabla hash
-│   └── algorithms/         tus algoritmos (E4): ordenamiento, búsqueda, benchmark
-└── app/                    ← arranque: conecta las funcionalidades
-    ├── server.ts           arranca la API y maneja las señales (SIGINT, SIGTERM)
-    ├── create-app.ts       monta las rutas de cada funcionalidad
-    └── web/                index.html, main.ts (arranca las pantallas), styles.css
+`src/` organiza el código por capacidades y dominios del negocio urbano en lugar de capas técnicas genéricas:
+
+- `src/reports/`: Modelo (`report.model.ts`), acceso SQL parametrizado (`report.repository.ts`), rutas (`report.routes.ts`), cliente API (`report.api.ts`) y vista (`report.view.ts`).
+- `src/categories/`: Categorías de incidencias urbanas.
+- `src/zones/`: Zonas y distritos con referencia geográfica.
+- `src/assignments/`: Asignación de reportes a cuadrillas u operadores y transiciones de estado.
+- `src/moderation/`: Cola de moderación previa (geolocalización + foto + prioridad) y reglas de validación.
+- `src/shared/`: Utilidades transversales, conexión a PostgreSQL y logger condicional.
+- `src/app/`: Punto de entrada del servidor/aplicación y registro de rutas.
 ```
 
 ## Cómo se ve en un producto real
@@ -74,14 +68,12 @@ Sin leer una línea de código se sabe que es un sistema de ventas. Con capas t�
 
 ## Diagrama
 
-```mermaid
-flowchart LR
-  U[Navegador] -->|HTTP| W[app/web<br/>main.ts]
-  W --> V[funcionalidad/*.view.ts<br/>*.api.ts]
-  V -->|fetch /api| R[funcionalidad/*.routes.ts]
-  R --> P[funcionalidad/*.repository.ts]
-  P -->|SQL parametrizado| D[(PostgreSQL)]
-  R -. usa .-> S[shared/<br/>structures · algorithms · logger]
 ```
-
-Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+- `src/reports/`: Modelo (`report.model.ts`), acceso SQL parametrizado (`report.repository.ts`), rutas (`report.routes.ts`), cliente API (`report.api.ts`) y vista (`report.view.ts`).
+- `src/categories/`: Categorías de incidencias urbanas.
+- `src/zones/`: Zonas y distritos con referencia geográfica.
+- `src/assignments/`: Asignación de reportes a cuadrillas u operadores y transiciones de estado.
+- `src/moderation/`: Cola de moderación previa (geolocalización + foto + prioridad) y reglas de validación.
+- `src/shared/`: Utilidades transversales, conexión a PostgreSQL y logger condicional.
+- `src/app/`: Punto de entrada del servidor/aplicación y registro de rutas
+```
