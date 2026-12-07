@@ -1,12 +1,20 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import express from "express";
 import request from "supertest";
-import { Pool } from "pg";
+import { createPool } from "../../src/shared/db.js";
 import { ReportRepository } from "../../src/reports/report.repository.js";
 import { createReportRouter } from "../../src/reports/report.routes.js";
 
+try {
+    process.loadEnvFile(".env");
+} catch {
+    // En CI no hay .env.
+}
+
 describe("API REST /api/reports (integración)", () => {
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    const connectionString =
+        process.env.TEST_DATABASE_URL ?? process.env.DATABASE_URL!;
+    const pool = createPool(connectionString);
     const app = express();
     app.use(express.json());
     app.use("/api/reports", createReportRouter(new ReportRepository(pool)));
@@ -17,9 +25,26 @@ describe("API REST /api/reports (integración)", () => {
     let zoneId = 0;
 
     beforeAll(async () => {
+        await pool.query(`
+            INSERT INTO users (name, email, role)
+            VALUES ('Usuario CI', 'ci-test@fixmystreet.local', 'citizen')
+            ON CONFLICT (email) DO NOTHING
+        `);
+        await pool.query(`
+            INSERT INTO categories (name, description)
+            VALUES ('Baches CI', 'Categoría de prueba para integración')
+            ON CONFLICT (name) DO NOTHING
+        `);
+        await pool.query(`
+            INSERT INTO zones (name, district)
+            VALUES ('Zona CI', 'Distrito Central')
+            ON CONFLICT (name) DO NOTHING
+        `);
+
         const u = await pool.query<{ id: number }>("SELECT id FROM users LIMIT 1");
         const c = await pool.query<{ id: number }>("SELECT id FROM categories LIMIT 1");
         const z = await pool.query<{ id: number }>("SELECT id FROM zones LIMIT 1");
+
         authorId = u.rows[0].id;
         categoryId = c.rows[0].id;
         zoneId = z.rows[0].id;
