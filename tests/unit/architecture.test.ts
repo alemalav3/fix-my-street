@@ -1,15 +1,4 @@
-// Prueba de arquitectura · Screaming architecture.
-//
-// La estructura de src/ debe "gritar" de qué trata el producto: una carpeta por funcionalidad
-// del negocio (src/sales, src/products, src/appointments…), no por capa técnica
-// (src/controllers, src/models, src/services…).
-//
-// Reglas que revisa esta prueba (si falla, la CI queda en rojo):
-//   1. En src/ no hay carpetas con nombres de capas técnicas.
-//   2. src/shared (lo técnico y reutilizable) no importa nada de ninguna funcionalidad.
-//   3. Las funcionalidades no importan nada de src/app (app las conecta, no al revés).
-//   4. Cada funcionalidad tiene su archivo .model.ts con sus tipos.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import fs, { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -30,7 +19,9 @@ function files(dir: string): string[] {
 /** Imports locales de un archivo, resueltos a rutas absolutas. */
 function localImports(file: string): string[] {
   const code = readFileSync(file, 'utf8');
-  return [...code.matchAll(/from\s+['"](\.{1,2}\/[^'"]+)['"]/g)].map((m) => path.resolve(path.dirname(file), m[1]!));
+  return [...code.matchAll(/from\s+['"](\.{1,2}\/[^'"]+)['"]/g)].map((m) =>
+    path.resolve(path.dirname(file), m[1]!),
+  );
 }
 
 const topFolders = readdirSync(SRC).filter((name) => statSync(path.join(SRC, name)).isDirectory());
@@ -39,11 +30,20 @@ const features = topFolders.filter((name) => !NOT_FEATURES.has(name));
 describe('Screaming architecture', () => {
   it('src/ se organiza por funcionalidades del negocio, no por capas técnicas', () => {
     const technical = topFolders.filter((name) => TECHNICAL.has(name.toLowerCase()));
-    expect(technical, `Mueve el código de ${technical.join(', ')} a la carpeta de su funcionalidad`).toEqual([]);
+    expect(
+      technical,
+      `Mueve el código de ${technical.join(', ')} a la carpeta de su funcionalidad`,
+    ).toEqual([]);
   });
 
-  it('hay al menos una funcionalidad además de app y shared', () => {
-    expect(features.length).toBeGreaterThan(0);
+  it('contiene las carpetas de funcionalidad del dominio de Fix My Street', () => {
+    const expectedFeatures = ['reports', 'categories', 'zones', 'assignments', 'moderation'];
+    const entries = fs.readdirSync(SRC, { withFileTypes: true });
+    const dirs = entries.filter((e) => e.isDirectory()).map((e) => e.name);
+
+    for (const feature of expectedFeatures) {
+      expect(dirs).toContain(feature);
+    }
   });
 
   it('src/shared no depende de ninguna funcionalidad', () => {
