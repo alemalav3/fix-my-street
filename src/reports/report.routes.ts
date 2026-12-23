@@ -1,9 +1,64 @@
 import { Router, type Request, type Response } from "express";
 import type { ReportRepository } from "./report.repository.js";
 import type { ReportStatus, ModerationStatus } from "./report.model.js";
+import { exportReportsToCsv, importReportsFromCsv } from "../shared/csv.js";
 
 export function createReportRouter(repository: ReportRepository): Router {
     const router = Router();
+
+    // Exportar CSV (GET /api/reports/export.csv)
+    router.get("/export.csv", async (req: Request, res: Response) => {
+        try {
+            const filters = {
+                status: req.query.status as ReportStatus | undefined,
+                moderationStatus: req.query.moderationStatus as ModerationStatus | undefined,
+                categoryId: req.query.categoryId ? Number(req.query.categoryId) : undefined,
+                zoneId: req.query.zoneId ? Number(req.query.zoneId) : undefined,
+                limit: req.query.limit ? Number(req.query.limit) : 100,
+                offset: req.query.offset ? Number(req.query.offset) : 0,
+            };
+            const items = await repository.findAll(filters);
+            const csv = exportReportsToCsv(items);
+
+            res.setHeader("Content-Type", "text/csv; charset=utf-8");
+            res.setHeader("Content-Disposition", 'attachment; filename="reports.csv"');
+            res.status(200).send(csv);
+        } catch (err) {
+            res.status(500).json({ error: "Error al exportar CSV", detail: String(err) });
+        }
+    });
+
+    // Importar CSV (POST /api/reports/import.csv)
+    router.post("/import.csv", async (req: Request, res: Response) => {
+        const csvText = typeof req.body === "string" ? req.body : req.body?.csv;
+        if (typeof csvText !== "string" || csvText.trim() === "") {
+            res.status(400).json({ error: "Debes enviar contenido CSV en el cuerpo" });
+            return;
+        }
+
+        const parsed = importReportsFromCsv(csvText);
+        const created: Awaited<ReturnType<ReportRepository["create"]>>[] = [];
+        const errors = [...parsed.errors];
+
+        for (const [i, item] of parsed.imported.entries()) {
+            try {
+                const saved = await repository.create(item);
+                created.push(saved);
+            } catch (err) {
+                errors.push({
+                    line: i + 2,
+                    message: err instanceof Error ? err.message : String(err),
+                });
+            }
+        }
+
+        res.status(200).json({
+            importedCount: created.length,
+            errorCount: errors.length,
+            data: created,
+            errors,
+        });
+    });
 
     // Listar reportes (GET /api/reports)
     router.get("/", async (req: Request, res: Response) => {
@@ -62,7 +117,7 @@ export function createReportRouter(repository: ReportRepository): Router {
         }
 
         try {
-            const created = await repository.create({
+            const createdReport = await repository.create({
                 title: String(title),
                 description: String(description),
                 referenceLocation: String(referenceLocation),
@@ -73,7 +128,7 @@ export function createReportRouter(repository: ReportRepository): Router {
                 categoryId: Number(categoryId),
                 zoneId: Number(zoneId),
             });
-            res.status(201).json({ data: created });
+            res.status(201).json({ data: createdReport });
         } catch (err) {
             res.status(400).json({ error: "No se pudo crear el reporte", detail: String(err) });
         }
