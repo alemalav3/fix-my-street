@@ -16,11 +16,31 @@
 // En la defensa te preguntarán: ¿qué es un descriptor?, ¿por qué hay que cerrarlo?,
 // ¿qué pasa si el proceso muere sin cerrarlo?
 
+import { mkdir, open } from 'node:fs/promises';
+import { dirname } from 'node:path';
+
 export type OperationLog = {
   write(entry: { action: string; entity: string; id?: number }): Promise<void>;
   close(): Promise<void>;
 };
 
-export async function openOperationLog(_path: string): Promise<OperationLog> {
-  throw new Error('Pendiente: historia H5.2');
+export async function openOperationLog(path: string): Promise<OperationLog> {
+  await mkdir(dirname(path), { recursive: true });
+  const handle = await open(path, 'a');
+  console.log(`OperationLog abierto en ${path} (fd=${handle.fd})`);
+
+  let closed = false;
+
+  return {
+    async write(entry) {
+      if (closed) return;
+      const line = `${JSON.stringify({ timestamp: new Date().toISOString(), ...entry })}\n`;
+      await handle.write(line, null, 'utf8');
+    },
+    async close() {
+      if (closed) return;
+      closed = true;
+      await handle.close();
+    },
+  };
 }
